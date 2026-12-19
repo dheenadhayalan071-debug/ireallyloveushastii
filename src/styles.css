@@ -767,10 +767,9 @@ button:focus-visible {
   font: 700 13px "Playfair Display";
   color: #c26f91;
 }
-.countdown-card,
-.voice-card {
+.countdown-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   background: #f8f1f8;
   border: 1px solid #eee2ee;
@@ -779,43 +778,136 @@ button:focus-visible {
   margin: 9px 0;
 }
 .countdown-card > span,
-.voice-icon {
-  font-size: 22px;
+.bat-signal-icon {
+  flex-shrink: 0;
   width: 36px;
   height: 36px;
   display: grid;
   place-items: center;
   background: white;
   border-radius: 11px;
-  color: #bd7193;
+  color: #8f4f6c;
+}
+.countdown-copy {
+  flex: 1;
+  min-width: 0;
 }
 .countdown-card strong,
-.countdown-card small,
-.voice-card strong,
-.voice-card small {
+.bat-signal-card strong {
   display: block;
-}
-.countdown-card strong,
-.voice-card strong {
-  font: 10px "DM Mono";
+  font:
+    10px "DM Mono",
+    monospace;
   color: #765e76;
 }
 .countdown-card small,
-.voice-card small {
-  font-size: 10px;
-  color: #9a8b9c;
+.bat-signal-card small {
+  display: block;
+  font-size: 11px;
+  color: #6f6474;
   margin-top: 4px;
   line-height: 1.5;
 }
-.audio-player {
-  width: 100%;
-  height: 42px;
-  margin: 6px 0;
+.countdown-timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
 }
-.audio-note {
-  font-size: 10px;
-  color: #a18e9e;
+.countdown-timer > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  background: white;
+  color: #76566f;
+  font-size: 9px;
+  text-align: center;
+}
+.countdown-timer b {
+  color: #292536;
+  font:
+    700 16px "DM Mono",
+    monospace;
+}
+.countdown-complete {
+  margin: 10px 0 0;
+  color: #397a56;
+  font-size: 12px;
   line-height: 1.5;
+}
+.bat-signal-card {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid #e6c7d5;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff4f8, #f5efff);
+}
+.bat-signal-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.signal-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #292536;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.signal-button:hover {
+  background: #3b3345;
+  transform: translateY(-1px);
+}
+.bat-signal-secret {
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid #e6c7d5;
+  border-radius: 11px;
+  background: #fffafc;
+  color: #74566b;
+  font:
+    600 15px/1.5 "Playfair Display",
+    serif;
+  animation: secret-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bat-signal-secret > span {
+  margin-right: 6px;
+  color: #8f4f6c;
+  font:
+    10px "DM Mono",
+    monospace;
+}
+.bat-signal-card.is-revealed .bat-signal-icon {
+  animation: signal-pulse 900ms ease infinite;
+}
+@keyframes secret-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes signal-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #e879a000;
+  }
+  50% {
+    box-shadow: 0 0 0 6px #e879a01f;
+  }
 }
 .final-modal > .primary-btn {
   width: 100%;
@@ -926,8 +1018,6 @@ button:focus-visible {
 .progress-panel > small,
 .all-done small,
 .countdown-card small,
-.voice-card small,
-.audio-note,
 .micro-note {
   color: #6f6474;
 }
@@ -994,9 +1084,7 @@ button:focus-visible {
 .treatment small,
 .memory-footer,
 .surprise-box small,
-.countdown-card small,
-.voice-card small,
-.audio-note {
+.countdown-card small {
   font-size: 11px;
 }
 .result-label {
