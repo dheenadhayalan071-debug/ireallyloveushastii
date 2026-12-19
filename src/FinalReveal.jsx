@@ -1,88 +1,39 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Heart, Volume2 } from "lucide-react";
+import { Heart, Zap } from "lucide-react";
+import MeetingCountdown from "./MeetingCountdown.jsx";
 
-const VOICE_MESSAGE_URL = "/voice-message.mp3";
+function BatSignalSurprise() {
+  const [revealed, setRevealed] = useState(false);
 
-function VoiceMessage() {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    let mounted = true;
-
-    async function checkVoiceMessage() {
-      if (typeof fetch !== "function") {
-        setStatus("unavailable");
-        return;
-      }
-
-      try {
-        const response = await fetch(VOICE_MESSAGE_URL, {
-          method: "HEAD",
-          signal: controller.signal,
-        });
-        const contentType = response.headers.get("content-type") || "";
-        const isAudio =
-          !contentType ||
-          contentType.startsWith("audio/") ||
-          contentType.includes("application/octet-stream");
-
-        if (mounted) {
-          setStatus(response.ok && isAudio ? "available" : "unavailable");
-        }
-      } catch (error) {
-        if (mounted && error?.name !== "AbortError") {
-          setStatus("unavailable");
-        }
-      }
-    }
-
-    checkVoiceMessage();
-
-    return () => {
-      mounted = false;
-      controller.abort();
-    };
-  }, []);
+  const revealSignal = () => setRevealed(true);
 
   return (
-    <>
-      <div className="voice-card">
-        <div className="voice-icon" aria-hidden="true">
-          <Volume2 />
-        </div>
+    <div className={`bat-signal-card ${revealed ? "is-revealed" : ""}`}>
+      <div className="bat-signal-heading">
+        <span className="bat-signal-icon" aria-hidden="true">
+          <Zap size={22} />
+        </span>
         <div>
-          <strong>Final classified voice message</strong>
+          <strong>{revealed ? "SIGNAL RECEIVED" : "ONE LAST SURPRISE"}</strong>
           <small>
-            {status === "available"
-              ? "30–45 seconds. Best experienced with headphones."
-              : status === "checking"
-                ? "Checking for Batman's voice note…"
-                : "Batman's voice note has not been added yet."}
+            {revealed
+              ? "A little something from Batman."
+              : "No headphones required. Just tap the signal."}
           </small>
         </div>
       </div>
-      {status === "available" ? (
-        <audio
-          className="audio-player"
-          controls
-          preload="none"
-          src={VOICE_MESSAGE_URL}
-        >
-          Your browser does not support audio.
-        </audio>
-      ) : status === "unavailable" ? (
-        <p className="audio-note">
-          The voice note will appear here after it is uploaded to
-          <code> public/voice-message.mp3</code> and redeployed.
+      {revealed ? (
+        <p className="bat-signal-secret" role="status">
+          <span aria-hidden="true">P.S.</span> You are my favourite
+          notification. Always. 🦇
         </p>
       ) : (
-        <p className="audio-note" aria-live="polite">
-          Checking for the voice note…
-        </p>
+        <button type="button" className="signal-button" onClick={revealSignal}>
+          Turn on the bat-signal <Zap size={16} />
+        </button>
       )}
-    </>
+    </div>
   );
 }
 
@@ -106,7 +57,7 @@ export default function FinalReveal({ onClose }) {
       if (!dialog) return [];
       return Array.from(
         dialog.querySelectorAll(
-          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), audio[controls], [tabindex]:not([tabindex="-1"])',
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
       ).filter(
         (element) =>
@@ -225,17 +176,8 @@ export default function FinalReveal({ onClose }) {
           </p>
           <p className="letter-sign">— Batman 🦇</p>
         </div>
-        <div className="countdown-card">
-          <span aria-hidden="true">📅</span>
-          <div>
-            <strong>NEXT MEETING: CLASSIFIED</strong>
-            <small>
-              Countdown will appear when Batman enters the date. For now:
-              something to look forward to.
-            </small>
-          </div>
-        </div>
-        <VoiceMessage />
+        <MeetingCountdown />
+        <BatSignalSurprise />
         <button type="button" className="primary-btn" onClick={onClose}>
           Close the classified file <Heart size={17} />
         </button>

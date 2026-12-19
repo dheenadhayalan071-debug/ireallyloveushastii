@@ -5,13 +5,15 @@ A mobile-first, playful surprise website for Shasti, built with React + Vite and
 ## Project structure
 
 ```text
-index.html            Vite HTML entry
-src/main.jsx          React entry point and bundled font imports
-src/App.jsx           Missions, progress, and game state
-src/FinalReveal.jsx   Accessible final reveal and voice-message fallback
-src/styles.css        Global styles
-src/App.test.jsx      Interaction and regression tests
-public/               Optional static assets, including the voice note
+index.html                    Vite HTML entry
+src/main.jsx                  React entry point and bundled font imports
+src/App.jsx                   Missions, progress, and game state
+src/FinalReveal.jsx           Accessible final reveal and bat-signal surprise
+src/MeetingCountdown.jsx      Live meeting countdown
+src/styles.css                Global styles
+src/App.test.jsx              Interaction and regression tests
+src/MeetingCountdown.test.jsx Countdown tests
+public/                       Optional static assets
 ```
 
 ## Run locally
@@ -36,22 +38,18 @@ npm run preview
 GitHub Actions runs the formatting, lint, test, and production-build checks on
 pull requests and pushes.
 
-## Add Batman's voice message
+## Bat-signal surprise
 
-1. Record a 30–45 second voice note.
-2. Export it as an MP3 named `voice-message.mp3`.
-3. Put the file inside the `public/` folder:
-   `public/voice-message.mp3`.
-4. Redeploy or restart the site. The reveal checks for the file and shows the
-   audio player only when it is available; otherwise it shows a clear fallback.
+The final reveal includes an interactive bat-signal. Select **Turn on the
+bat-signal** to unlock a personal secret message and a small animation. It needs
+no audio file, external service, or additional setup.
 
-No placeholder audio is shipped, so a missing note never becomes a broken player.
+## Meeting countdown
 
-## Add the next-meeting countdown
-
-The current build displays “NEXT MEETING: CLASSIFIED” because the date is not
-known yet. If you want a live countdown, provide a date and time and I can add
-it. Do not guess the date.
+The next meeting is set for **Monday, 21 December 2026 at 9:15 AM IST
+(UTC+05:30)**. The final reveal shows the date and a live countdown. The ISO
+timestamp is defined in `src/MeetingCountdown.jsx`; update that value if the
+meeting timezone or time changes.
 
 ## Deploy to Vercel
 
@@ -69,8 +67,8 @@ backend and does not transmit mission answers or progress.
 
 ## Personalisation checklist
 
-- [ ] Add `public/voice-message.mp3` if you want the voice note.
-- [ ] Preview on a phone and check the keyboard-accessible final reveal.
+- [ ] Preview the bat-signal surprise and meeting countdown on a phone.
+- [ ] Check the keyboard-accessible final reveal.
 - [ ] Run `npm test`, `npm run lint`, and `npm run build`.
 - [ ] Deploy to Vercel.
 - [ ] Send Shasti the link with a short message.
@@ -81,6 +79,7 @@ backend and does not transmit mission answers or progress.
 - Fonts are bundled with the app rather than loaded from Google Fonts.
 - The dashboard highlights the next incomplete mission, and completing a mission
   shows a dismissible “up next” notification.
-- View, card, result, and modal motion respects reduced-motion preferences.
+- View, card, result, modal, countdown, and bat-signal motion respects
+  reduced-motion preferences.
 - “I'm tired, let me rest” opens the final reveal immediately.
 - The final reveal is also accessible from mission control at any time.

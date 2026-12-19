@@ -99,13 +99,6 @@ describe("recovery protocol", () => {
   });
 
   it("closes the reveal with Escape and restores focus", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: false,
-        headers: { get: () => "text/html" },
-      }),
-    );
     const user = userEvent.setup();
     render(<App />);
 
@@ -123,14 +116,7 @@ describe("recovery protocol", () => {
     expect(trigger).toHaveFocus();
   });
 
-  it("renders the audio player when the voice asset is available", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        headers: { get: () => "audio/mpeg" },
-      }),
-    );
+  it("reveals the bat-signal surprise and shows the meeting countdown", async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -139,34 +125,17 @@ describe("recovery protocol", () => {
       screen.getByRole("button", { name: /open the final surprise/i }),
     );
 
-    await waitFor(() => {
-      expect(document.querySelector("audio")).toBeInTheDocument();
-    });
-    expect(document.querySelector("audio")).toHaveAttribute(
-      "src",
-      "/voice-message.mp3",
-    );
-  });
-
-  it("shows a fallback instead of a broken audio player", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: false,
-        headers: { get: () => "text/html" },
-      }),
-    );
-    const user = userEvent.setup();
-    render(<App />);
-
-    await user.click(screen.getByRole("button", { name: /enter the chaos/i }));
-    await user.click(
-      screen.getByRole("button", { name: /open the final surprise/i }),
-    );
-
-    expect(
-      await screen.findByText(/voice note has not been added yet/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/21 DECEMBER 2026/i)).toBeInTheDocument();
+    expect(screen.getByText(/9:15 AM IST/)).toBeInTheDocument();
+    expect(screen.getByRole("timer")).toBeInTheDocument();
     expect(document.querySelector("audio")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /turn on the bat-signal/i }),
+    );
+    expect(screen.getByText(/favourite notification/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /turn on the bat-signal/i }),
+    ).not.toBeInTheDocument();
   });
 });
